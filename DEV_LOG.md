@@ -1,5 +1,19 @@
 # claude-skills Dev Log
 
+## 2026-11-29 — session-context-sync: AI-Context target; HUB_STATE rev 93
+- **Skill (`99348ed`):** AI-Context added as a sync target: draft method cards in `inbox/`, pointers for facts, Step 4F,
+  preview block, `aicontext` skip option, three error rows. The request was written against an older copy of the skill
+  (five targets, "Step 4E"); the repo already had DEV_LOG as 4E and task reconciliation, so both stayed and this became
+  4F. Added beyond the request: a "yes" to the sync preview never approves a card; the contract README wins.
+- **Hub exception (Will, 11-29):** during a sync, Claude may run one test command,
+  `python -m unittest discover -s tools/tests -q` in AI-Context. It lives in the skill; HUB.md is unchanged.
+- **HUB_STATE (`65441ee`, `d81055f`, rev 93):** pios-algo section refreshed; bridge-PC setup step shown on load until done.
+  **Mistake and fix:** the first refresh preview showed only the new text, so it silently dropped "sizing always from
+  the book, never the $1M". Restored before commit. A preview that replaces text must also list what it removes.
+- **First sync with the new target:** 5 draft cards, 2 amendments (one contradiction: *Quiet by default* vs unattended
+  jobs that must log success; Will agreed on the fix).
+- **Drift:** the claude.ai copy of this skill lists five targets, without DEV_LOG or reconciliation.
+
 ## 2026-11-21 — HUB_STATE rev 91: pios-algo platform move done; machine move; v2.6 slices on main
 - **HUB_STATE rev 91:** pios-algo section overwritten (slices 1-3 done: redaction, paper engine, data layer, bar store, deterministic IDs + event store through `57e9309`; forward paper starts Mon 11-23 on the old PC; Will's database switches and key reset as blockers). Cross-Project Notes: Will continues on the other computer; clone/pull pios-algo + claude-skills only, will-strategies stays on the old PC.
 - **HUB_STATE fix (later 11-21):** pios-algo origin set to `PIOS-ALGO.git`; the old URL pushes but fails to fetch, so the hub now says to clone the new URL.
