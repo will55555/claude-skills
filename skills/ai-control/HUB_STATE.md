@@ -323,6 +323,10 @@
   `PIOS_ALGO_WEBULL_PAPER_CASH_ACCOUNT_ID` = the API `account_id` of INDIVIDUAL_CASH (not the web `account_number`);
   without it `start()` binds INDIVIDUAL_CASH. Market-data keys are `PIOS_ALGO_WEBULL_DATA_APP_KEY/SECRET`. Crypto paper book = Notion task, blocked on a spec beating ~2.2% round-trip cost.
   `will-strategies` + forward data exist ONLY on the old machine (no backup).
+- **Machine setup (bridge PC):** The CRY-01 paper bridge runs on ONE PC, moving from IVAN-IAN to the
+  always-plugged-in one. On load there: if `will-strategies\scripts\setup_bridge_pc.ps1` (report mode) doesn't
+  show the task installed with wake=True, tell Will to run it with `-Install -OnlyThisPc -NeverSleep`, after
+  `-Disable` on the old PC. Needs both repos, a venv and the paper keys. Delete this line once done.
 
 ## Terra Agriculture                                <!-- no repo, no prefix yet — planning, Terra Africa -->
 - **Reference Links:** Notion `38189370d497816daa98ce7dc961b099` (phase and research pages stay live there;
