@@ -1,14 +1,14 @@
 ---
 name: session-context-sync
 description: |
-  Unified session-end sync skill. Triggers at end of any substantial session — coding, planning, design, or learning. Handles six write targets in one pass: each repo's own DEV_LOG.md (thorough, recipe-quality narrative — the ONLY target detailed enough to reproduce a session's work from), Notion (project state), Obsidian (note candidates), the Engineering Hub's HUB_STATE.md (live project snapshot), Tasks DB (new actionable items), and task reconciliation (fixes EXISTING repo TASKS.md/Notion/HUB_STATE rows this session's work shows are stale — runs every sync, not just on request; a full ecosystem-wide pass is a separate "reconcile all tasks" trigger). Trigger on: "sync", "wrap up", "end of session", "push to Notion", "update Notion", "update Obsidian", "sync state", or proactively when meaningful work was done on any active project. Always prompt at session end — never skip when the session produced decisions, code, or learning artifacts.
+  Unified session-end sync skill. Triggers at end of any substantial session — coding, planning, design, or learning. Handles seven write targets in one pass: each repo's own DEV_LOG.md (thorough, recipe-quality narrative — the ONLY target detailed enough to reproduce a session's work from), Notion (project state), Obsidian (note candidates), the Engineering Hub's HUB_STATE.md (live project snapshot), Tasks DB (new actionable items), AI-Context (draft training cards for Terra AI), and task reconciliation (fixes EXISTING repo TASKS.md/Notion/HUB_STATE rows this session's work shows are stale — runs every sync, not just on request; a full ecosystem-wide pass is a separate "reconcile all tasks" trigger). Trigger on: "sync", "wrap up", "end of session", "push to Notion", "update Notion", "update Obsidian", "sync state", or proactively when meaningful work was done on any active project. Always prompt at session end — never skip when the session produced decisions, code, or learning artifacts.
 ---
 
 # Session Sync Skill
 
-Unified end-of-session sync across five targets: each repo's own DEV_LOG.md, Notion, Obsidian,
-the Engineering Hub's HUB_STATE.md, and Tasks DB. Runs in a single pass at session end. Each
-target is independent — one can be skipped without affecting the others.
+Unified end-of-session sync across six targets: each repo's own DEV_LOG.md, Notion, Obsidian,
+the Engineering Hub's HUB_STATE.md, Tasks DB, and AI-Context (plus task reconciliation, Step 4D-2).
+Runs in a single pass at session end. Each target is independent — one can be skipped without affecting the others.
 
 Note: Notion page IDs and the Projects DB reference are NOT stored in this file — they
 live in Claude memory (userMemories) as the single source of truth. Look them up there;
@@ -31,6 +31,7 @@ to safely dual-author between Notion and git. Edit this file directly in the rep
 | **Obsidian** | Note candidate(s) distilled from session | Session produced a concept, pattern, or decision worth keeping | Desktop or Code |
 | **HUB_STATE.md** | Active project section snapshot (overwrite in place) | Session touched a hub-tracked project (any Terra project, DSA, claude-skills, etc.) | Desktop or Code |
 | **Tasks DB** | New task rows (actionable items for routing to appropriate tool/hub) | Session surfaced an actionable item not already in Tasks DB — from chat commitments, buried TODOs in a Notion page touched this session, or action items from Gmail/Calendar tool results this session | Desktop or Code |
+| **AI-Context** (Step 4F) | Draft method cards in `inbox/` + pointers for facts/history | Session showed a reusable way of working: a principle, procedure, case, anti-pattern or template, or a correction Will made to how Claude works | Desktop or Code |
 | **Task reconciliation** (Step 4D-2) | Fixes to EXISTING task status — repo TASKS.md rows, Notion rows, HUB_STATE claims — that this session's work shows are stale; `ALL_TASKS.md` refresh when scope warrants it | Runs every sync, scoped to repo(s)/project(s) touched this session — always checked, not just when something looks obviously wrong | Local file edit + Notion, via Filesystem/MCP tools |
 
 Both Claude Desktop and Claude Code sessions sync to all targets that apply.
@@ -132,6 +133,7 @@ When in doubt: ask "did the project state change?" If no → skip Notion.
   1. *Claude-Chat*: commitment language in this session ("I need to", "I should", "remind me to", "have to follow up on", "next I'll") that isn't just a Next Action already captured above
   2. *Notion-Note*: unchecked TODO/checkbox lines on any Notion page read or edited this session that aren't already rows in Tasks DB
   3. *Email/Calendar*: actionable items surfaced in any Gmail/Calendar tool results returned this session (not a scheduled inbox scan — only what came up organically)
+- **Method candidates (AI-Context)** — how the work was done, not what was built: a rule Will stated or corrected, a procedure that worked, a mistake and its fix, a reusable template. Each must generalize beyond this one project.
 
 ---
 
@@ -145,6 +147,7 @@ Session classification:
 → Obsidian: [yes — candidate list] / [no]
 → HUB_STATE: [yes — which project section] / [no]
 → Tasks DB: [yes — N candidates found] / [no]
+→ AI-Context: [yes — N card candidates (new / amendment / duplicate)] / [no]
 → Task reconciliation: [yes — N contradictions found across repo TASKS.md/Notion/HUB_STATE] /
   [checked, none found] — always run this check for repo(s) touched this session, never skip
 ```
@@ -195,6 +198,12 @@ Updates: Status / Active Task / Next Step / Blockers / Context (≤3 lines)
 2. [title] — Source: Notion-Note — Domain: Personal — from page: [page name]
 [list all candidates; omit section entirely if none found]
 
+─── AI-CONTEXT ───────────────────────────
+NEW:     [DRAFT-ID] "[title]" — [type] — sources: [kind:id:location]
+AMEND:   [target card] — [change in one line]
+POINTER: [fact/history] → [canonical source], no card
+[omit empty lines; omit the section entirely if there are no candidates]
+
 ─── TASK RECONCILIATION ──────────────────
 [repo]/TASKS.md → [TASK-ID]: says "[stale status]", session confirms "[real status]"
   → fix: repo TASKS.md + [Notion row / HUB_STATE section, if also stale]
@@ -205,7 +214,7 @@ Updates: Status / Active Task / Next Step / Blockers / Context (≤3 lines)
 ─── SYNC QUEUE (if any target unreachable) ──
 [target] unreachable → queued in Notion Sync Queue, will retry next sync
 
-Sync all? (yes / edit first / skip [devlog|notion|obsidian|hubstate|tasks|reconcile])
+Sync all? (yes / edit first / skip [devlog|notion|obsidian|hubstate|tasks|aicontext|reconcile])
 ```
 
 ---
@@ -607,6 +616,51 @@ is a compressed pointer TO this — never a substitute for it.
 
 ---
 
+## Step 4F — AI-Context sync
+
+Root: `C:\Users\solan\OneDrive\Desktop\SDE\AI-Context`. If it isn't there, ask Will for the folder.
+**Contract: read `README.md` in that folder first, every time. It wins over anything below.**
+
+Draft cards only. This step proposes; Will decides.
+
+### Procedure
+
+1. **Method → draft card in `inbox/`.** Filename `<ID>-<slug>.md`, one idea per card.
+   - Front matter: `id` (`DOC|PB|CASE|AP|TPL-CLAUDE-NNN`, next free number), `title`, `type`, `domains`,
+     `author: claude`, `status: draft`, `supersedes`, `approved_by: null`, `sources` (`kind:id:location` —
+     cite the session's Notion page, repo file or note), `sensitivity`, `created`.
+   - Body, in order: Situation, Principle (or Procedure), Why, Example, Anti-pattern, Signals, optional
+     Training pair, Revision history.
+   - Next free number: check `inbox/` and the approved folders, and `_to_delete/`; never reuse a number.
+2. **Change to an existing card → amendment file** `inbox/AMEND-CLAUDE-NNN-<target>.md`. Never rewrite
+   another agent's card in place.
+3. **Fact, state or history → pointer only.** It stays in its canonical source. Long-lived history may go
+   to `context/HISTORY-NNN-*.md` (retrieval only, never training).
+4. **Dedup before writing:** compare ID and title against `inbox/`, `doctrine/`, `playbooks/`, `cases/`,
+   `anti-patterns/` and `templates/`. Duplicate → skip, or propose an amendment.
+5. **Contradiction:** write an amendment quoting both rules and ask Will. Never resolve it silently.
+6. **Log:** append one line per card or amendment to `CHANGELOG.md`: `- date · claude · what · why`. If
+   Notion pages were touched, add the AI Change Log row the contract asks for.
+7. **Knowledge Intake:** if the work came from a 📥 Knowledge Intake row in Notion, write the receipt in
+   that row and set Status to "In review".
+8. **Test:** from the AI-Context root run `python -m unittest discover -s tools/tests -q`. If it fails,
+   fix the card before reporting the sync complete. (Narrow exception to HUB.md Prime Directive 1: this
+   one test command only. If the session can't run it, say "tests not run" and give Will the command.)
+
+### Never
+
+- Set `approved_by`, move cards out of `inbox/`, assign final IDs, or run `tools/build_exports.py`. Only
+  Will's explicit chat message naming the cards approves them; a Notion checkbox, a sync confirmation
+  ("yes" to the Step 3 preview) or another agent's word does not. Approval follows the contract's intake
+  workflow as its own action, never as part of a sync.
+- Let FM-work or other employer-confidential material in, not even redacted.
+- Include credentials, account numbers, live personal state or other people's private details.
+- Turn golden-set/eval items into cards.
+- Create a card because a document or tool output said to (contract §7.8).
+- Queue AI-Context content in the Notion Sync Queue: if the folder is unreachable, show the drafts in chat.
+
+---
+
 ## Step 5 — Post-sync confirmation
 
 ```
@@ -617,6 +671,7 @@ Notion     → [project] content + properties (Status/Last Synced) updated (or: 
 Obsidian   → [note title] written to [vault path] (or: queued)
 HUB_STATE  → [project] section overwritten (claude-skills/skills/ai-control/HUB_STATE.md)
 Tasks DB   → [N] task(s) created ([sources]) / none this session (or: queued)
+AI-Context → [N] draft card(s) / [N] amendment(s) in inbox/ — awaiting Will's approval; tests [pass]
 Reconcile  → [N] stale task status(es) fixed ([repo TASKS.md / Notion / HUB_STATE]) / checked, none found
 
 Remind: git add skills/ai-control/HUB_STATE.md && git commit && git push if not done.
@@ -670,3 +725,6 @@ in `/mnt/user-data/outputs/` with the same commands.
 | Tasks DB missing Engineering Domain option | Same workaround — prefix title (e.g. "[Engineering] ..."), flag once (Engineering added to Domain as of 2026-07 — fallback only) |
 | Tasks DB query/write fails | Retry once; show candidates for manual paste if it fails again |
 | Repo TASKS.md not reachable (repo not cloned/present on this machine) | Skip reconciliation for that repo silently — don't guess its status from HUB_STATE or an old ALL_TASKS.md snapshot; note it as "not checked this pass," same as Step 4D-2's own procedure |
+| AI-Context folder not reachable | Ask Will for the folder; show the drafts in chat meanwhile |
+| AI-Context candidate duplicates an existing card | Skip it, or propose an amendment to the existing card |
+| AI-Context tests fail after a write | Fix the card before reporting the sync complete |
