@@ -311,18 +311,21 @@
   stocks-only, hand-signed, no SDK); read-only paper check PASSED 11-25 (Individual Cash). Live orders frozen since 11-02.
   11-26: branch merged onto main (uncommitted) with fixes 1–5, A6 v3.1 and the intraday `runner/`; 610 tests pass
   (Will). Worktree removed. Bitbucket branches kept for history. Merge record: pios-algo DEV_LOG 2026-11-26.
-- **Active Task:** Webull connector, items 7–10 after Friday's order tests (`NOT_FOUND_CODES`, order parser +
-  `STATUS_MAP`, position parser, single-leg options). CASH only in v1, sizing always from the book, never the $1M.
-- **Next Step:** Fri 11-27 09:30–13:00 ET (early close), from pios-algo main in its own `.venv`: Will runs
-  `scripts/webull_paper_check.py --place-test-order SPY 1.00 --confirm`, `--fill-test` (patch drafted 11-26, not
-  applied) and will-strategies `webull_paper_option_test.py`.
-- **Blockers:** A6 v3.1: MOM-01 v1.3 + TLB-01 v0.4 drafted 11-26 (−20% sleeve kill switch), Will to approve with
-  `approve_spec.py`. VWX-01 can't meet 1% risk at $10k (one 0DTE contract ≈ $150–570), so it stays paper-only on v0.1
-  (Will, 11-26: decided, no live path). Uncommitted (Will): pios-algo merge + DEV_LOG, will-strategies (env names, kill switch, new specs).
+- **Active Task:** A6, automatic stock trading on Webull paper. Steps 1–2 done 11-28: data check (`512609d`),
+  `MarketHoursClock` + `webull-paper` broker kind (`0af5b83`); not wired to trade yet. Webull items 7–10 closed on
+  paper 11-27. CASH only in v1, sizing always from the book, never the $1M.
+- **Next Step:** Mon 11-30: 09:30 ET stock stop test, ~10:00 `scripts/webull_data_check.py` (live or 15-min late),
+  then A6 step 3 (live price feed, clock wired in, shadow run). After A6: retire the crypto bridge, then settle who
+  records approvals and where the strategy registry lives (ALGO-012/015).
+- **Blockers:** Stock data freshness and OpenAPI subscription price unknown; Gmail app password (A3) not set; stock
+  backstops wait for Monday's test. VWX-01 stays paper-only (one 0DTE contract ≈ $150–570, over 1% risk at $10k;
+  Will, 11-26).
+- **Crypto:** CRY-01 + CRY-01-SOL on Webull paper via the bridge (daily 19:10 ET); no orders as of 11-28. CRY-02, -03
+  and -04 failed out of sample; CRY-03/04 holdout sealed.
 - **Context:** Keys only per window: `PIOS_ALGO_WEBULL_PAPER_APP_KEY/SECRET`; optional pin
   `PIOS_ALGO_WEBULL_PAPER_CASH_ACCOUNT_ID` = the API `account_id` of INDIVIDUAL_CASH (not the web `account_number`);
-  without it `start()` binds INDIVIDUAL_CASH. Market-data keys are `PIOS_ALGO_WEBULL_DATA_APP_KEY/SECRET`. Crypto paper book = Notion task, blocked on a spec beating ~2.2% round-trip cost.
-  `will-strategies` + forward data exist ONLY on the old machine (no backup).
+  without it `start()` binds INDIVIDUAL_CASH. Market-data keys are `PIOS_ALGO_WEBULL_DATA_APP_KEY/SECRET`.
+  Forward data exists ONLY on the old machine (no backup); `will-strategies` code is on GitHub.
 - **Machine setup (bridge PC):** The CRY-01 paper bridge runs on ONE PC, moving from IVAN-IAN to the
   always-plugged-in one. On load there: if `will-strategies\scripts\setup_bridge_pc.ps1` (report mode) doesn't
   show the task installed with wake=True, tell Will to run it with `-Install -OnlyThisPc -NeverSleep`, after
