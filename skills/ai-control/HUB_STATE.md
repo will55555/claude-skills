@@ -1,5 +1,5 @@
 # Engineering Hub State
-<!-- Freshness: 2026-11-29 (rev 93) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
+<!-- Freshness: 2026-11-30 (rev 94) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
 <!-- Last Audit: 2026-11-25 | 2026-11-25 pass: 3 items (claude-skills section said hub v2.4, fixed to v2.6; home repo SETUP.md had 7 uncommitted clone lines; terra-hq-site last commit message is just "+"). Paths, remotes (all 0/0) and read window clean. Prior pass 2026-10-22 below. | Monthly Hub Audit (HUB.md) fires from Startup Sequence step 7 when this is >30 days old. Update this line after each audit. 5 findings this pass, 1 resolved same day: terra-api-fe's Bitbucket mirror was 8 commits behind — Will ran `git push bitbucket` directly, re-verified 0/0 divergence, RESOLVED. Still open: the odd 4th "all" remote pushing to both GitHub+Bitbucket, separate from the plain origin/bitbucket pair, is still there and is likely why origin-only pushes keep drifting — worth remembering to push `all` (or both remotes) going forward, not a one-time fix; terra-api-fe's stale "Everything above is UNCOMMITTED" claim (tree is clean at 4874f91); ~~Agent Operating Constraints (NEVER execute build/test/run) sits past HUB.md's own 80-line read cap~~ — RESOLVED same day: the section was pure restatement of Prime Directives 1–2 (already inside the cap), deduplicated to a pointer + the genuinely new content (multi-remote push discipline, backup policy, write-verification rules), HUB.md v2.1→v2.2; terra-api's HUB_STATE text doesn't cite a comparable SHA to its current a4590a5, can't fully verify drift there. -->
 <!-- Last Notion Task Pull: 2026-11-25 | 2026-11-25: 23 rows created 11-21 → 11-23 not yet in ALL_TASKS.md. | Startup Sequence step 2b checks the live Tasks DB for rows created after this date, every load. Update this line every time step 2b runs, regardless of whether anything new was found. 2026-11-19: 49 rows created 11-01 → 11-20 reconciled into ACTION_PLAN/ALL_TASKS.md. -->
 <!-- New project? Copy the template from HUB_GUIDE.md → HUB_STATE Section Template. -->
@@ -312,14 +312,15 @@
   `MarketHoursClock` + `webull-paper` broker kind (`0af5b83`); not wired to trade yet. Webull items 7–10 closed on
   paper 11-27. CASH only in v1, sizing always from the book, never the $1M.
 - **Next Step:** Ownership gate (Will, 11-29): A6 step 3 (live price feed, clock wired in, shadow run) waits for the
-  pios-algo learning plan (Notion task `42689370d49781fcbb16f9bd4fac0185`). Tests still go ahead Mon 11-30: 09:30 ET
-  stock stop test, ~10:00 `scripts/webull_data_check.py` (live or 15-min late). After A6: retire the crypto bridge,
-  then settle who records approvals and where the strategy registry lives (ALGO-012/015).
+  pios-algo learning plan (Notion task `42689370d49781fcbb16f9bd4fac0185`). Tests not run Mon 11-30 (Will at work): stock stop
+  test at 09:30 ET, then ~10:00 `scripts/webull_data_check.py` (live or 15-min late), earliest Tue 12-01, to run
+  automatically, most likely on the other PC once set up. After A6: retire the crypto bridge, then settle who records approvals and where the strategy registry lives (ALGO-012/015).
 - **Blockers:** Stock data freshness and OpenAPI subscription price unknown; Gmail app password (A3) not set; stock
   backstops wait for Monday's test. VWX-01 stays paper-only (one 0DTE contract ≈ $150–570, over 1% risk at $10k;
   Will, 11-26).
-- **Crypto:** CRY-01 + CRY-01-SOL on Webull paper via the bridge (daily 19:10 ET); flat, no orders as of 11-29. Bars:
-  Webull hourly → UTC days, Yahoo backup (`718e3d4`, `cbd4943`); 3 clean runs 11-29; used bars never change. CRY-02,
+- **Crypto:** CRY-01 + CRY-01-SOL on Webull paper via the bridge (daily 19:10 ET); flat, no orders as of 11-30. Bars:
+  Webull hourly → UTC days, Yahoo backup (`718e3d4`, `cbd4943`); laptop standby missed 2 runs and 1 was
+  killed on 11-30; used bars never change. CRY-02,
   -03 and -04 failed out of sample; CRY-03/04 holdout sealed.
 - **Context:** Paper keys are user environment variables: `PIOS_ALGO_WEBULL_PAPER_APP_KEY/SECRET`; optional pin
   `PIOS_ALGO_WEBULL_PAPER_CASH_ACCOUNT_ID` = the API `account_id` of INDIVIDUAL_CASH (not the web `account_number`);
