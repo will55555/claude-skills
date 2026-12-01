@@ -330,6 +330,21 @@
   always-plugged-in one. On load there: if `will-strategies\scripts\setup_bridge_pc.ps1` (report mode) doesn't
   show the task installed with wake=True, tell Will to run it with `-Install -OnlyThisPc -NeverSleep`, after
   `-Disable` on the old PC. Needs both repos, a venv and the paper keys. Delete this line once done.
+- **Stock stop test (same PC, Webull paper, once):** Will OK'd it unattended 11-30; not a standing OK for stock orders.
+  On load there: if task "pios-algo open tests" isn't registered and `pios-algo\scripts\webull_open_tests.py --status`
+  says not run, give Will the block below (one PC only; normal PowerShell; needs the pios-algo venv and paper keys).
+  It runs weekdays 10:00 ET until it starts once (marker before the first order): data check, then 1 share of F with a
+  plain stop, then a stop-limit. If a leg fails, the second leg doesn't run; it also checks by ID that the stop order is
+  really gone. Price and order path not yet run against Webull. Afterwards read `data\open_tests\` (don't paste values),
+  `Unregister-ScheduledTask -TaskName "pios-algo open tests"`, and delete this line.
+  ```powershell
+  $r = "C:\Users\solan\OneDrive\Desktop\SDE\terra-initiative-home\pios-algo"   # this PC's path
+  cd $r; .venv\Scripts\python scripts\webull_open_tests.py --status
+  $a = New-ScheduledTaskAction -Execute "$r\.venv\Scripts\python.exe" -Argument "scripts\webull_open_tests.py --run" -WorkingDirectory $r
+  $t = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday,Tuesday,Wednesday,Thursday,Friday -At "10:00"
+  $s = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 15) -MultipleInstances IgnoreNew
+  Register-ScheduledTask -TaskName "pios-algo open tests" -Action $a -Trigger $t -Settings $s
+  ```
 
 ## Terra Agriculture                                <!-- no repo, no prefix yet — planning, Terra Africa -->
 - **Reference Links:** Notion `38189370d497816daa98ce7dc961b099` (phase and research pages stay live there;
