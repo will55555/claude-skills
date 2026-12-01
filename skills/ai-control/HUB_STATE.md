@@ -316,7 +316,7 @@
   test at 09:30 ET, then ~10:00 `scripts/webull_data_check.py` (live or 15-min late), earliest Tue 12-01, to run
   automatically, most likely on the other PC once set up. After A6: retire the crypto bridge, then settle who records approvals and where the strategy registry lives (ALGO-012/015).
 - **Blockers:** Stock data freshness and OpenAPI subscription price unknown; Gmail app password (A3) not set; stock
-  backstops wait for Monday's test. VWX-01 stays paper-only (one 0DTE contract ≈ $150–570, over 1% risk at $10k;
+  backstops wait for the stop test (not run yet). VWX-01 stays paper-only (one 0DTE contract ≈ $150–570, over 1% risk at $10k;
   Will, 11-26).
 - **Crypto:** CRY-01 + CRY-01-SOL on Webull paper via the bridge (daily 19:10 ET); flat, no orders as of 11-30. Bars:
   Webull hourly → UTC days, Yahoo backup (`718e3d4`, `cbd4943`); laptop standby missed 2 runs and 1 was
