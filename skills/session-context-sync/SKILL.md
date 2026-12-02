@@ -291,11 +291,18 @@ these as text inside the page body.
 
 ### Vault root — runtime discovery
 
-**Preferred (Claude Code):** Read `OBSIDIAN_VAULT` env var from `~/.claude/settings.json`.
+**Canonical (corrected 2026-12-01): the vault lives in Google Drive, not local disk or
+iCloud** — `My Drive/Obsidian Vault/` (seen on this machine mounted at `G:\My Drive\Obsidian
+Vault`; the drive letter is machine-specific, confirm with `ls` before trusting a hardcoded
+path). This superseded an earlier iCloud-based path once Will moved the vault.
+
+**Preferred (Claude Code):** Read `OBSIDIAN_VAULT` env var from `~/.claude/settings.json` if
+set — it may point at a synced local copy instead of the Drive mount directly.
 
 **Fallback (Claude Desktop):**
 1. Call `Filesystem:list_allowed_directories`
-2. Identify entry containing "Obsidian" or "ObsidianVault"
+2. Identify entry containing "Obsidian" or "ObsidianVault" (may appear under a Google Drive
+   mount, e.g. `G:\My Drive\Obsidian Vault`)
 
 If neither resolves, ask Will and remind them to run `setup.py`.
 
@@ -618,7 +625,12 @@ is a compressed pointer TO this — never a substitute for it.
 
 ## Step 4F — AI-Context sync
 
-Root: `C:\Users\solan\OneDrive\Desktop\SDE\AI-Context`. If it isn't there, ask Will for the folder.
+Root (corrected 2026-12-01): the folder lives in Google Drive's "Other computers" sync, not
+local OneDrive — seen on this machine at `G:\Other computers\My Laptop (1)\AI-Context`. The
+exact path is machine-specific (drive letter, and which computer name Drive shows it under);
+confirm with `ls`/`dir` before trusting a hardcoded path, rather than assuming it's unreachable
+because one specific path doesn't exist. If no Google Drive mount is present at all, ask Will
+for the folder.
 **Contract: read `README.md` in that folder first, every time. It wins over anything below.**
 
 Draft cards only. This step proposes; Will decides.

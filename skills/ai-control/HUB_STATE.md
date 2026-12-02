@@ -1,5 +1,5 @@
 # Engineering Hub State
-<!-- Freshness: 2026-11-30 (rev 94) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
+<!-- Freshness: 2026-12-01 (rev 95) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
 <!-- Last Audit: 2026-11-25 | 2026-11-25 pass: 3 items (claude-skills section said hub v2.4, fixed to v2.6; home repo SETUP.md had 7 uncommitted clone lines; terra-hq-site last commit message is just "+"). Paths, remotes (all 0/0) and read window clean. Prior pass 2026-10-22 below. | Monthly Hub Audit (HUB.md) fires from Startup Sequence step 7 when this is >30 days old. Update this line after each audit. 5 findings this pass, 1 resolved same day: terra-api-fe's Bitbucket mirror was 8 commits behind — Will ran `git push bitbucket` directly, re-verified 0/0 divergence, RESOLVED. Still open: the odd 4th "all" remote pushing to both GitHub+Bitbucket, separate from the plain origin/bitbucket pair, is still there and is likely why origin-only pushes keep drifting — worth remembering to push `all` (or both remotes) going forward, not a one-time fix; terra-api-fe's stale "Everything above is UNCOMMITTED" claim (tree is clean at 4874f91); ~~Agent Operating Constraints (NEVER execute build/test/run) sits past HUB.md's own 80-line read cap~~ — RESOLVED same day: the section was pure restatement of Prime Directives 1–2 (already inside the cap), deduplicated to a pointer + the genuinely new content (multi-remote push discipline, backup policy, write-verification rules), HUB.md v2.1→v2.2; terra-api's HUB_STATE text doesn't cite a comparable SHA to its current a4590a5, can't fully verify drift there. -->
 <!-- Last Notion Task Pull: 2026-11-25 | 2026-11-25: 23 rows created 11-21 → 11-23 not yet in ALL_TASKS.md. | Startup Sequence step 2b checks the live Tasks DB for rows created after this date, every load. Update this line every time step 2b runs, regardless of whether anything new was found. 2026-11-19: 49 rows created 11-01 → 11-20 reconciled into ACTION_PLAN/ALL_TASKS.md. -->
 <!-- New project? Copy the template from HUB_GUIDE.md → HUB_STATE Section Template. -->
@@ -325,26 +325,16 @@
 - **Context:** Paper keys are user environment variables: `PIOS_ALGO_WEBULL_PAPER_APP_KEY/SECRET`; optional pin
   `PIOS_ALGO_WEBULL_PAPER_CASH_ACCOUNT_ID` = the API `account_id` of INDIVIDUAL_CASH (not the web `account_number`);
   without it `start()` binds INDIVIDUAL_CASH. Market-data keys are `PIOS_ALGO_WEBULL_DATA_APP_KEY/SECRET`.
-  Forward data exists ONLY on the old machine (no backup); `will-strategies` code is on GitHub.
-- **Machine setup (bridge PC):** The CRY-01 paper bridge runs on ONE PC, moving from IVAN-IAN to the
-  always-plugged-in one. On load there: if `will-strategies\scripts\setup_bridge_pc.ps1` (report mode) doesn't
-  show the task installed with wake=True, tell Will to run it with `-Install -OnlyThisPc -NeverSleep`, after
-  `-Disable` on the old PC. Needs both repos, a venv and the paper keys. Delete this line once done.
-- **Stock stop test (same PC, Webull paper, once):** Will OK'd it unattended 11-30; not a standing OK for stock orders.
-  On load there: if task "pios-algo open tests" isn't registered and `pios-algo\scripts\webull_open_tests.py --status`
-  says not run, give Will the block below (one PC only; normal PowerShell; needs the pios-algo venv and paper keys).
-  It runs weekdays 10:00 ET until it starts once (marker before the first order): data check, then 1 share of F with a
-  plain stop, then a stop-limit. If a leg fails, the second leg doesn't run; it also checks by ID that the stop order is
-  really gone. Price and order path not yet run against Webull. Afterwards read `data\open_tests\` (don't paste values),
-  `Unregister-ScheduledTask -TaskName "pios-algo open tests"`, and delete this line.
-  ```powershell
-  $r = "C:\Users\solan\OneDrive\Desktop\SDE\terra-initiative-home\pios-algo"   # this PC's path
-  cd $r; .venv\Scripts\python scripts\webull_open_tests.py --status
-  $a = New-ScheduledTaskAction -Execute "$r\.venv\Scripts\python.exe" -Argument "scripts\webull_open_tests.py --run" -WorkingDirectory $r
-  $t = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday,Tuesday,Wednesday,Thursday,Friday -At "10:00"
-  $s = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 15) -MultipleInstances IgnoreNew
-  Register-ScheduledTask -TaskName "pios-algo open tests" -Action $a -Trigger $t -Settings $s
-  ```
+  **Bridge-PC move DONE 12-01** on a new machine (DESKTOP-KKJ5QGB): venv built, `pios-algo`+`will-strategies`
+  installed editable (sibling install before dependent — pip can't resolve an unpublished local package
+  otherwise), paper keys set, task `will-strategies crypto bridge` registered and confirmed `Ready`.
+  **Stock stop test ran clean 12-01** (`scripts/webull_open_tests.py`, 10:00 ET): both legs (plain stop,
+  stop-limit) exited flat, fresh data on F/SPY — unregister of the one-time `pios-algo open tests` task
+  given to Will, not yet confirmed back.
+  **Found 12-01:** `will-strategies` under `terra-initiative-home` on this machine has no `.git` of its own
+  (gitignored plain copy) — was stale against the real repo, merged forward via a downloaded zip + robocopy
+  (excluding `.venv`/`__pycache__`/local data dirs). A real git clone/remote for it on this machine is still
+  not set up.
 
 ## Terra Agriculture                                <!-- no repo, no prefix yet — planning, Terra Africa -->
 - **Reference Links:** Notion `38189370d497816daa98ce7dc961b099` (phase and research pages stay live there;
