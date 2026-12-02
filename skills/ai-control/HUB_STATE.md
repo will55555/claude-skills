@@ -1,5 +1,5 @@
 # Engineering Hub State
-<!-- Freshness: 2026-12-02 (rev 96) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
+<!-- Freshness: 2026-12-02 (rev 97) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
 <!-- Last Audit: 2026-11-25 | 2026-11-25 pass: 3 items (claude-skills section said hub v2.4, fixed to v2.6; home repo SETUP.md had 7 uncommitted clone lines; terra-hq-site last commit message is just "+"). Paths, remotes (all 0/0) and read window clean. Prior pass 2026-10-22 below. | Monthly Hub Audit (HUB.md) fires from Startup Sequence step 7 when this is >30 days old. Update this line after each audit. 5 findings this pass, 1 resolved same day: terra-api-fe's Bitbucket mirror was 8 commits behind — Will ran `git push bitbucket` directly, re-verified 0/0 divergence, RESOLVED. Still open: the odd 4th "all" remote pushing to both GitHub+Bitbucket, separate from the plain origin/bitbucket pair, is still there and is likely why origin-only pushes keep drifting — worth remembering to push `all` (or both remotes) going forward, not a one-time fix; terra-api-fe's stale "Everything above is UNCOMMITTED" claim (tree is clean at 4874f91); ~~Agent Operating Constraints (NEVER execute build/test/run) sits past HUB.md's own 80-line read cap~~ — RESOLVED same day: the section was pure restatement of Prime Directives 1–2 (already inside the cap), deduplicated to a pointer + the genuinely new content (multi-remote push discipline, backup policy, write-verification rules), HUB.md v2.1→v2.2; terra-api's HUB_STATE text doesn't cite a comparable SHA to its current a4590a5, can't fully verify drift there. -->
 <!-- Last Notion Task Pull: 2026-11-25 | 2026-11-25: 23 rows created 11-21 → 11-23 not yet in ALL_TASKS.md. | Startup Sequence step 2b checks the live Tasks DB for rows created after this date, every load. Update this line every time step 2b runs, regardless of whether anything new was found. 2026-11-19: 49 rows created 11-01 → 11-20 reconciled into ACTION_PLAN/ALL_TASKS.md. -->
 <!-- New project? Copy the template from HUB_GUIDE.md → HUB_STATE Section Template. -->
@@ -312,8 +312,8 @@
 - **Active Task:** A6, automatic stock trading on Webull paper. Steps 1–2 done 11-28: data check (`512609d`),
   `MarketHoursClock` + `webull-paper` broker kind (`0af5b83`); not wired to trade yet. Webull items 7–10 closed on
   paper 11-27. CASH only in v1, sizing always from the book, never the $1M.
-- **Next Step:** On DESKTOP-KKJ5QGB: confirm task `pios-algo open tests` is unregistered; make `will-strategies` a
-  real clone (no `.git` there); restore IVAN-IAN's forward data from the Drive zip (will-strategies DEV_LOG 12-01) and
+- **Next Step:** On DESKTOP-KKJ5QGB: confirm task `pios-algo open tests` is unregistered; `will-strategies` there is a
+  zip copy (Will, 12-02): never edit code there, update by re-copying the zip without the data folders; restore IVAN-IAN's forward data from the Drive zip (will-strategies DEV_LOG 12-01) and
   rerun 12-01. Then hands-off until the 30-trade reviews. A6 step 3 still waits for the learning plan
   (`42689370d49781fcbb16f9bd4fac0185`); after A6: retire the bridge, approvals/registry (ALGO-012/015).
 - **Blockers:** Stock data freshness and OpenAPI subscription price unknown; Gmail app password (A3) not set; stock
@@ -335,8 +335,8 @@
   given to Will, not yet confirmed back.
   **Found 12-01:** `will-strategies` under `terra-initiative-home` on this machine has no `.git` of its own
   (gitignored plain copy) — was stale against the real repo, merged forward via a downloaded zip + robocopy
-  (excluding `.venv`/`__pycache__`/local data dirs). A real git clone/remote for it on this machine is still
-  not set up.
+  (excluding `.venv`/`__pycache__`/local data dirs). Zip copy by choice (Will, 12-02), no clone: the
+  forward code-change guard and commit recording don't work there (will-strategies DEV_LOG 12-02).
 
 ## Terra Agriculture                                <!-- no repo, no prefix yet — planning, Terra Africa -->
 - **Reference Links:** Notion `38189370d497816daa98ce7dc961b099` (phase and research pages stay live there;
