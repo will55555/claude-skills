@@ -1,5 +1,5 @@
 # Engineering Hub State
-<!-- Freshness: 2026-12-01 (rev 95) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
+<!-- Freshness: 2026-12-02 (rev 96) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
 <!-- Last Audit: 2026-11-25 | 2026-11-25 pass: 3 items (claude-skills section said hub v2.4, fixed to v2.6; home repo SETUP.md had 7 uncommitted clone lines; terra-hq-site last commit message is just "+"). Paths, remotes (all 0/0) and read window clean. Prior pass 2026-10-22 below. | Monthly Hub Audit (HUB.md) fires from Startup Sequence step 7 when this is >30 days old. Update this line after each audit. 5 findings this pass, 1 resolved same day: terra-api-fe's Bitbucket mirror was 8 commits behind — Will ran `git push bitbucket` directly, re-verified 0/0 divergence, RESOLVED. Still open: the odd 4th "all" remote pushing to both GitHub+Bitbucket, separate from the plain origin/bitbucket pair, is still there and is likely why origin-only pushes keep drifting — worth remembering to push `all` (or both remotes) going forward, not a one-time fix; terra-api-fe's stale "Everything above is UNCOMMITTED" claim (tree is clean at 4874f91); ~~Agent Operating Constraints (NEVER execute build/test/run) sits past HUB.md's own 80-line read cap~~ — RESOLVED same day: the section was pure restatement of Prime Directives 1–2 (already inside the cap), deduplicated to a pointer + the genuinely new content (multi-remote push discipline, backup policy, write-verification rules), HUB.md v2.1→v2.2; terra-api's HUB_STATE text doesn't cite a comparable SHA to its current a4590a5, can't fully verify drift there. -->
 <!-- Last Notion Task Pull: 2026-11-25 | 2026-11-25: 23 rows created 11-21 → 11-23 not yet in ALL_TASKS.md. | Startup Sequence step 2b checks the live Tasks DB for rows created after this date, every load. Update this line every time step 2b runs, regardless of whether anything new was found. 2026-11-19: 49 rows created 11-01 → 11-20 reconciled into ACTION_PLAN/ALL_TASKS.md. -->
 <!-- New project? Copy the template from HUB_GUIDE.md → HUB_STATE Section Template. -->
@@ -307,16 +307,17 @@
   `broker-connector-design`. Merge plan: pios-algo DEV_LOG 2026-11-25/26.
 - **Status:** Forward paper (MOM-01, TLB-01, VWX-01) runs nightly since 11-23 as local replay, not Webull. Webull
   connector merged 11-26; items 7–10 closed on paper 11-27; ADR-020 accepted (per-broker paper/live folders, live
-  inert). Bitbucket branches kept for history. Live orders frozen since 11-02.
+  inert). Bitbucket branches kept for history. Live orders frozen since 11-02. Development paused 12-01 (Will): the
+  other PC (DESKTOP-KKJ5QGB) runs forward paper and the bridge; IVAN-IAN's tasks are disabled.
 - **Active Task:** A6, automatic stock trading on Webull paper. Steps 1–2 done 11-28: data check (`512609d`),
   `MarketHoursClock` + `webull-paper` broker kind (`0af5b83`); not wired to trade yet. Webull items 7–10 closed on
   paper 11-27. CASH only in v1, sizing always from the book, never the $1M.
-- **Next Step:** Ownership gate (Will, 11-29): A6 step 3 (live price feed, clock wired in, shadow run) waits for the
-  pios-algo learning plan (Notion task `42689370d49781fcbb16f9bd4fac0185`). Tests not run Mon 11-30 (Will at work): stock stop
-  test at 09:30 ET, then ~10:00 `scripts/webull_data_check.py` (live or 15-min late), earliest Tue 12-01, to run
-  automatically, most likely on the other PC once set up. After A6: retire the crypto bridge, then settle who records approvals and where the strategy registry lives (ALGO-012/015).
+- **Next Step:** On DESKTOP-KKJ5QGB: confirm task `pios-algo open tests` is unregistered; make `will-strategies` a
+  real clone (no `.git` there); restore IVAN-IAN's forward data from the Drive zip (will-strategies DEV_LOG 12-01) and
+  rerun 12-01. Then hands-off until the 30-trade reviews. A6 step 3 still waits for the learning plan
+  (`42689370d49781fcbb16f9bd4fac0185`); after A6: retire the bridge, approvals/registry (ALGO-012/015).
 - **Blockers:** Stock data freshness and OpenAPI subscription price unknown; Gmail app password (A3) not set; stock
-  backstops wait for the stop test (not run yet). VWX-01 stays paper-only (one 0DTE contract ≈ $150–570, over 1% risk at $10k;
+  backstops: stop test passed 12-01, unblocked once A6 wires them. VWX-01 stays paper-only (one 0DTE contract ≈ $150–570, over 1% risk at $10k;
   Will, 11-26).
 - **Crypto:** CRY-01 + CRY-01-SOL on Webull paper via the bridge (daily 19:10 ET); flat, no orders as of 11-30. Bars:
   Webull hourly → UTC days, Yahoo backup (`718e3d4`, `cbd4943`); laptop standby missed 2 runs and 1 was
@@ -325,6 +326,7 @@
 - **Context:** Paper keys are user environment variables: `PIOS_ALGO_WEBULL_PAPER_APP_KEY/SECRET`; optional pin
   `PIOS_ALGO_WEBULL_PAPER_CASH_ACCOUNT_ID` = the API `account_id` of INDIVIDUAL_CASH (not the web `account_number`);
   without it `start()` binds INDIVIDUAL_CASH. Market-data keys are `PIOS_ALGO_WEBULL_DATA_APP_KEY/SECRET`.
+  Forward data backed up to Drive 12-01 (`Terra\pios-algo\forward-backups`); not yet restored on DESKTOP-KKJ5QGB.
   **Bridge-PC move DONE 12-01** on a new machine (DESKTOP-KKJ5QGB): venv built, `pios-algo`+`will-strategies`
   installed editable (sibling install before dependent — pip can't resolve an unpublished local package
   otherwise), paper keys set, task `will-strategies crypto bridge` registered and confirmed `Ready`.
