@@ -1,5 +1,5 @@
 # Engineering Hub State
-<!-- Freshness: 2026-12-02 (rev 99) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
+<!-- Freshness: 2026-12-04 (rev 100) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
 <!-- Last Audit: 2026-11-25 | 2026-11-25 pass: 3 items (claude-skills section said hub v2.4, fixed to v2.6; home repo SETUP.md had 7 uncommitted clone lines; terra-hq-site last commit message is just "+"). Paths, remotes (all 0/0) and read window clean. Prior pass 2026-10-22 below. | Monthly Hub Audit (HUB.md) fires from Startup Sequence step 7 when this is >30 days old. Update this line after each audit. 5 findings this pass, 1 resolved same day: terra-api-fe's Bitbucket mirror was 8 commits behind — Will ran `git push bitbucket` directly, re-verified 0/0 divergence, RESOLVED. Still open: the odd 4th "all" remote pushing to both GitHub+Bitbucket, separate from the plain origin/bitbucket pair, is still there and is likely why origin-only pushes keep drifting — worth remembering to push `all` (or both remotes) going forward, not a one-time fix; terra-api-fe's stale "Everything above is UNCOMMITTED" claim (tree is clean at 4874f91); ~~Agent Operating Constraints (NEVER execute build/test/run) sits past HUB.md's own 80-line read cap~~ — RESOLVED same day: the section was pure restatement of Prime Directives 1–2 (already inside the cap), deduplicated to a pointer + the genuinely new content (multi-remote push discipline, backup policy, write-verification rules), HUB.md v2.1→v2.2; terra-api's HUB_STATE text doesn't cite a comparable SHA to its current a4590a5, can't fully verify drift there. -->
 <!-- Last Notion Task Pull: 2026-11-25 | 2026-11-25: 23 rows created 11-21 → 11-23 not yet in ALL_TASKS.md. | Startup Sequence step 2b checks the live Tasks DB for rows created after this date, every load. Update this line every time step 2b runs, regardless of whether anything new was found. 2026-11-19: 49 rows created 11-01 → 11-20 reconciled into ACTION_PLAN/ALL_TASKS.md. -->
 <!-- New project? Copy the template from HUB_GUIDE.md → HUB_STATE Section Template. -->
@@ -476,6 +476,29 @@
   counterpart were corrected in the same 2026-10-03 pass — the entry previously said "already
   done in substance, no new work needed," which was wrong; both now reflect the actual fix.
 
+## REP                                              <!-- no prefix yet — Reverse Engineering Platform (was REA) -->
+- **Reference Links:** Repo `terra-initiative-home\REP` (private Bitbucket `terra-inc-dev/rep`, branch main,
+  `e758506`). Notion project `40c89370d497815f8f4fff982aeddece`; ADRs rep-adr-001..003 under 🗂️ Terra ADRs.
+  DEV_LOG.md Phase 1. rea fork (basis, MIT) at `external resources/rea`.
+- **Status:** Back end built and tested: Python 3.13 + FastAPI + SQLite on 127.0.0.1:8095, 18 tests. Clean-room
+  rebuild of rea as bricks (rep-adr-001); polyglot direction Python core + Rust parsers (rep-adr-002, Rust not built).
+- **Active Task:** None.
+- **Next Step:** GPT ADR brainstorm (`ACTION_PLAN/GPT_ADR_BRAINSTORM_PROMPT_2026-12-04.md`), then the clean-room spec of rea.
+- **Blockers:** Rust not installed; no sandbox, so dynamic modes stay off. Employer paths for `config/deny.yml` owed by Will.
+- **Context:** DEV_LOG.md is uncommitted. Old `reverse-engineer-anything/` folder is to be deleted by hand. rep-adr-003 is Proposed.
+
+## LAV + LAV-UI                                     <!-- no prefix yet — Live Architecture Viewer (was LAS) -->
+- **Reference Links:** `terra-initiative-home\LAV` (Bitbucket `terra-inc-dev/lav`, `32a0993`) and
+  `terra-initiative-home\LAV-UI` (Bitbucket `terra-inc-dev/lav-ui`, starter `bf72bd3`). Notion project
+  `41d89370d497811c9e8dcdea36db02b3`; ADRs lav-adr-001/002, lav-ui-adr-001. DEV_LOG.md Phase 1 in each repo.
+- **Status:** LAV back end: Python + FastAPI, port 8096, 12 tests. LAV-UI: React 19 + TS + Vite, port 8097, hybrid renderer
+  (Canvas 2D / Sigma / three.js WebGPU→WebGL2), 33 tests, build passes, checked in headless Edge. Built ahead of the go/no-go validation.
+- **Active Task:** None.
+- **Next Step:** Will's first commit and push of LAV-UI; real-browser WebGPU check; then the TS live server.
+- **Blockers:** Rust not installed (scanner). Go/no-go validation still open.
+- **Context:** LAV still serves its old `lav/static` viewer until the API-only cutover (lav-adr-002). Terra API
+  cubes get the same hybrid renderer later (Notion task).
+
 ## DSA Practice                                     <!-- prefix: DSA -->
 - **Reference Links:** Method lives in the hub, not a project doc: HUB_GUIDE → DSA Methodology
   (3-phase flow). Obsidian vault notes under `Learn/Software Development/`. Notion: (none
@@ -487,6 +510,10 @@
 - **Context:** Java default. Arrays → Strings → Linked Lists → Trees → Graphs → DP.
 
 ## Cross-Project Notes                              <!-- no prefix — ecosystem-wide, not project-scoped -->
+- **2026-12-04 (incubating/ + Bitbucket):** Projects that aren't working yet go under `terra-initiative-home/incubating/`.
+  The OPS verticals are already at `incubating/ops/`; chain-nkap and fabrication move once GitKraken is closed.
+  REP, LAV and LAV-UI are private repos in the Bitbucket workspace `terra-inc-dev`. SETUP.md clones from there.
+  Standing rule "polyglot by section": Rust for untrusted input and speed, Python for analysis, TS for UI and live servers.
 - **2026-11-21 (machine move):** Will continues on the other computer (8 GB RAM). There: clone/pull `pios-algo`
   and `claude-skills` only. `will-strategies` and the forward-paper data stay on the old machine, which must be on
   or asleep at 16:35 weekdays for the Windows task "will-strategies forward paper".
