@@ -1,5 +1,22 @@
 # claude-skills Dev Log
 
+## 2026-12-04 — Machine handoff note: sync writes it, load hub reads it (HUB.md v2.7, HUB_STATE rev 103)
+- **Why (Will, 12-04):** "handoff note should always be a thing in sync skill and load hub command should leverage
+  it." Will was moving to the other laptop. That day's handoff had been written into Cross-Project Notes around line 510
+  of HUB_STATE, past Linear Fetch Mode's 80-line cap, so a compliant `load hub` would never have read it.
+- **HUB_STATE rev 103:** new fixed-shape `## Handoff (latest sync)` section right under the header comments (≤12 lines,
+  overwritten every sync). The 12-04 note moved there from Cross-Project Notes.
+- **session-context-sync:** new **Step 4C-2**. It runs on every sync and can't be skipped. It gathers `hostname` and
+  `git status -sb` / `log -1` per touched repo, and writes From / Repos / New repos / Do first / On Will / Not carried.
+  It is also added to the Target Overview, Step 2, the Step 3 preview and Step 5.
+- **HUB.md v2.7:** Startup step **2a** reads the handoff. On a different machine it checks the listed repos and commits,
+  flags anything missing or behind, and offers (never runs) the clone line. On the same machine it stays quiet unless
+  items are open. The orientation line gets a `handoff:` segment. Linear Fetch Mode now reads the Handoff section first.
+- **Regression found and fixed:** `1a088a7` ("Step 4E-2 dev-log mirror", rebased 12-04) had replaced the repo's
+  SKILL.md (742 lines) with an older 357-line copy that has no Step 4E-2. The skill Claude loads is the synced plugin
+  copy (927 lines), so syncs weren't affected. The repo copy is rebuilt from that live copy plus Step 4C-2, and the
+  synced copy is updated to match. A future plugin sync could overwrite the synced copy; the repo is the source.
+
 ## 2026-11-29 — session-context-sync: AI-Context target; HUB_STATE rev 93
 - **Skill (`99348ed`):** AI-Context added as a sync target: draft method cards in `inbox/`, pointers for facts, Step 4F,
   preview block, `aicontext` skip option, three error rows. The request was written against an older copy of the skill

@@ -1,5 +1,5 @@
 # Engineering Hub (load hub)
-<!-- Freshness: 2026-11-20 | v2.6 | Home: claude-skills/skills/ai-control/ -->
+<!-- Freshness: 2026-12-04 | v2.7 | Home: claude-skills/skills/ai-control/ -->
 
 ## Prime Directives (read first, every load — non-negotiable)
 Placed above everything else deliberately: Linear Fetch Mode caps reads at 80 lines/file, and these
@@ -46,7 +46,7 @@ model.
 - Auto-activation: in Claude Code, a repo CLAUDE.md pointer loads this hub without the trigger phrase.
   Both activation modes follow the same Startup Sequence.
 - First response after activation MUST confirm orientation in one line:
-  `Hub loaded → [project] | [active task ID] | next: [next step] | claude-skills: [sync result] | notion: [task-drift result, omit if clean]`.
+  `Hub loaded → [project] | [active task ID] | next: [next step] | claude-skills: [sync result] | handoff: [step 2a result, omit if nothing to act on] | notion: [task-drift result, omit if clean]`.
   The `claude-skills: [sync result]` segment reports the Startup Sequence step 1 self-sync pull
   that already runs every load — surface it (e.g. "up to date (9afa750)" or "pulled 2 new commits
   (abc123→def456)") instead of doing it silently. Claude Code only — web/Desktop sessions reading
@@ -84,6 +84,16 @@ model.
      is now reachable (full mechanism: session-context-sync → Universal Sync & Fallback Queue).
    - Lightweight only — not the full Notion/Obsidian/HUB_STATE pass `sync` does at session end.
 2) Detect active project from working folder (or from `load hub <project>` argument).
+2a) **Read the handoff note (every load; added 2026-12-04).** HUB_STATE.md's `## Handoff (latest sync)` section
+    sits at the top of the file. session-context-sync Step 4C-2 rewrites it on every sync. Read it before the project
+    section.
+    - **Different machine** (`hostname` ≠ its "From"): check that each repo it lists exists locally and has the
+      listed commit (`git -C <repo> log --oneline -1` after step 1's pull). Flag any repo that is missing or behind,
+      and show its clone line from the note. **Offer it, never run it**: a load is pull-only (Prime Directive 4).
+      Mention its "Do first" and "Not carried" items once.
+    - **Same machine:** say nothing unless "Do first" or "On Will" has open items.
+    - Fold the result into the orientation line, e.g. `| handoff: 12-04 from IVAN-IAN, LAV-UI missing, 1 to do first`.
+      If the section is missing, say `| handoff: none (sync hasn't written one yet)`.
 2b) **Notion task-drift check (every load, any session type with Notion reachable).** Added
     2026-10-03 after 8 tasks sat in the live Tasks DB for 2+ weeks, created entirely outside any
     `load hub` session, completely invisible the whole time — Linear Fetch Mode is local-file-only
@@ -153,7 +163,7 @@ Output: a short report — item, what's wrong, suggested fix. **Propose, never a
 
 ## Linear Fetch Mode (straight-line speed path)
 Fixed read order — never deviate, never parallelize:
-`HUB.md → HUB_STATE.md [active project section + Cross-Project Notes section] → TASKS.md [active task ONLY] → DEV_LOG.md [latest checkpoint ONLY]`
+`HUB.md → HUB_STATE.md [Handoff section (top) + active project section + Cross-Project Notes section] → TASKS.md [active task ONLY] → DEV_LOG.md [latest checkpoint ONLY]`
 - Cross-Project Notes (added 2026-07-18) is a fixed-size, ecosystem-wide section (not per-project) —
   read it every time alongside the active project section, not just when scoped there. If it has
   any entry, fold a one-line mention into the orientation confirmation (e.g.

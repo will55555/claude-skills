@@ -1,8 +1,20 @@
 # Engineering Hub State
-<!-- Freshness: 2026-12-04 (rev 101) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
+<!-- Freshness: 2026-12-04 (rev 103) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
 <!-- Last Audit: 2026-11-25 | 2026-11-25 pass: 3 items (claude-skills section said hub v2.4, fixed to v2.6; home repo SETUP.md had 7 uncommitted clone lines; terra-hq-site last commit message is just "+"). Paths, remotes (all 0/0) and read window clean. Prior pass 2026-10-22 below. | Monthly Hub Audit (HUB.md) fires from Startup Sequence step 7 when this is >30 days old. Update this line after each audit. 5 findings this pass, 1 resolved same day: terra-api-fe's Bitbucket mirror was 8 commits behind — Will ran `git push bitbucket` directly, re-verified 0/0 divergence, RESOLVED. Still open: the odd 4th "all" remote pushing to both GitHub+Bitbucket, separate from the plain origin/bitbucket pair, is still there and is likely why origin-only pushes keep drifting — worth remembering to push `all` (or both remotes) going forward, not a one-time fix; terra-api-fe's stale "Everything above is UNCOMMITTED" claim (tree is clean at 4874f91); ~~Agent Operating Constraints (NEVER execute build/test/run) sits past HUB.md's own 80-line read cap~~ — RESOLVED same day: the section was pure restatement of Prime Directives 1–2 (already inside the cap), deduplicated to a pointer + the genuinely new content (multi-remote push discipline, backup policy, write-verification rules), HUB.md v2.1→v2.2; terra-api's HUB_STATE text doesn't cite a comparable SHA to its current a4590a5, can't fully verify drift there. -->
 <!-- Last Notion Task Pull: 2026-11-25 | 2026-11-25: 23 rows created 11-21 → 11-23 not yet in ALL_TASKS.md. | Startup Sequence step 2b checks the live Tasks DB for rows created after this date, every load. Update this line every time step 2b runs, regardless of whether anything new was found. 2026-11-19: 49 rows created 11-01 → 11-20 reconciled into ACTION_PLAN/ALL_TASKS.md. -->
 <!-- New project? Copy the template from HUB_GUIDE.md → HUB_STATE Section Template. -->
+
+## Handoff (latest sync)                          <!-- overwritten every sync (session-context-sync Step 4C-2); load hub reads this first (HUB.md step 2a) -->
+- **From:** 2026-12-04 · IVAN-IAN · projects: REP, LAV, LAV-UI, terra-initiative-home, claude-skills
+- **Repos:** REP `0e6bdcb` · LAV `bf22e90` · LAV-UI `7bd1c2b` · home `7283a97` · claude-skills: this rev, pushed by Will. All clean.
+- **New repos (clone on the other machine, from `terra-initiative-home`, after `git pull`):**
+  `git clone https://bitbucket.org/terra-inc-dev/rep.git REP; git clone https://bitbucket.org/terra-inc-dev/lav.git LAV; git clone https://bitbucket.org/terra-inc-dev/lav-ui.git LAV-UI`
+  Setup: REP/LAV `uv venv; .venv\Scripts\activate; uv pip install -e ".[dev]"; pytest` (18 / 12 tests). LAV-UI
+  `npm install; npm test` (33 tests; Node 22+; `npm run dev` on 8097 needs `lav serve` on 8096).
+- **Do first:** run the GPT ADR brainstorm (`ACTION_PLAN/GPT_ADR_BRAINSTORM_PROMPT_2026-12-04.md`, points at Notion).
+- **On Will:** install Rust + VS Build Tools; real-browser WebGPU check of LAV-UI (`/?view=lego`).
+- **Not carried:** chain-nkap + fabrication README edits are uncommitted on IVAN-IAN (not on the remotes). The root
+  `chain-nkap/` and `fabrication/` originals on IVAN-IAN are to be deleted once VS Code releases them (copies are in `incubating/`).
 
 ## Terra API                                        <!-- prefix: TAPI -->
 - **Machine Reference (added 2026-08-08, port corrected same day):** `terra-api-server`
