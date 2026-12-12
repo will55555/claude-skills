@@ -29,6 +29,7 @@ to safely dual-author between Notion and git. Edit this file directly in the rep
 | **DEV_LOG.md (per-repo)** | Full phase-log narrative entry — WHY, not just WHAT; recipe-quality, reproducible on a fresh machine from the log alone (see Step 4E, Documentation Protocol in HUB_GUIDE.md) | Session shipped code, fixed a real bug, or made a decision worth reproducing later, in ANY hub-tracked repo touched this session | Local write via Filesystem tools |
 | **Dev-log mirror** (Step 4E-2) | A dated read-only copy of each personal repo's dev log in Drive `My Drive/Terra/dev-logs/`, so cloud sessions (the Learning Session scheduled task, resume audits) can read logs without the PC | A DEV_LOG was written this sync, or a personal repo's local log is newer than its newest mirror copy | Drive connector create-only (or Drive mount) |
 | **Notion** | Project state snapshot + progress log (page CONTENT) + Status/Last Synced (page PROPERTIES — see Step 4A-props); ALSO an informational mirror/dupe of hub state (never authoritative) | Session produced Notion-worthy content, or hub state changed | Desktop or Code |
+| **ADR implementation** (Step 4A-2) | Dated, additive implementation update on each affected Terra ADR page | Session changed code that implements a Terra ADR | Desktop or Code |
 | **Obsidian** | Note candidate(s) distilled from session | Session produced a concept, pattern, or decision worth keeping | Desktop or Code |
 | **HUB_STATE.md** | Active project section snapshot (overwrite in place) | Session touched a hub-tracked project (any Terra project, DSA, claude-skills, etc.) | Desktop or Code |
 | **Handoff note** (Step 4C-2) | The `## Handoff (latest sync)` section at the top of HUB_STATE.md: machine, repo state (commit, pushed or not), clone/setup lines for new repos, what to do first, what's on Will, what won't travel. Overwritten, never appended | **Every sync, never skipped**, even when every other target is skipped. `load hub` (HUB.md step 2a) reads it first on any machine | Desktop or Code |
@@ -149,6 +150,7 @@ Session classification:
 → Session type: [Desktop / Code]
 → DEV_LOG: [yes — which repo(s), which phase name] / [no — reason, e.g. "no code shipped"]
 → Notion: [yes — reason] / [no — reason]
+→ ADR implementation: [yes — ADR IDs: ...] / [no — no ADR-governed code changed]
 → Obsidian: [yes — candidate list] / [no]
 → HUB_STATE: [yes — which project section] / [no]
 → Handoff: always — machine [hostname], repos [list]
@@ -194,6 +196,10 @@ Next Action: [1 sentence]
 Blockers: [list or "None"]
 Log entry: [date + 2-3 bullet summary]
 Properties: Status → [Active/Blocked/Done, from session outcome] | Last Synced → [today]
+
+─── ADR IMPLEMENTATION ───────────────────
+[adr-id] → status: [Partially implemented] — [repo]@[sha] — tests: [cmd → result / not run]
+[omit the section entirely if no ADR-governed code changed]
 
 ─── OBSIDIAN ────────────────────────────
 Note: [title]
@@ -245,7 +251,7 @@ Terra/project-status/[project]/YYYY-MM-DD-status.md — stage: [shipped / in pro
 ─── SYNC QUEUE (if any target unreachable) ──
 [target] unreachable → queued in Notion Sync Queue, will retry next sync
 
-Sync all? (yes / edit first / skip [devlog|mirror|notion|obsidian|hubstate|tasks|aicontext|experience|cards|status|reconcile])
+Sync all? (yes / edit first / skip [devlog|mirror|notion|adr|obsidian|hubstate|tasks|aicontext|experience|cards|status|reconcile])
 ```
 
 ---
@@ -315,6 +321,44 @@ these as text inside the page body.
 2. If found — use that page ID
 3. If not found — create via `notion-create-pages` with full template
 4. Tell Will to add the new page ID to Claude memory (not to this skill file)
+
+## Step 4A-2 — ADR implementation sync (Terra ADR pages)
+
+Runs when this session changed code that implements one or more Terra ADRs. Writes a dated
+implementation update onto each affected ADR's canonical Notion page.
+
+1. **Find the exact ADR(s).** Name each governing ADR by its ID (e.g. `terra-api-adr-006`,
+   `rep-adr-010`) and find its page through the canonical index (🗂️ Terra ADRs). If the mapping
+   is ambiguous, stop and report it. Never guess, and never write to a general project page
+   in its place.
+2. **Leave the decision status alone.** Accepting an ADR and implementing it are separate things.
+   This step never changes Proposed/Accepted/Superseded.
+3. **Add a dated update. Never overwrite one.** Each update has these fields:
+   - ADR ID + the requirements/rules implemented
+   - Implementation status: Not started / In progress / Partially implemented / Implemented.
+     Deferred (trigger not reached), Blocked, or Not applicable only with an explanation.
+   - Repo/project, branch, full commit SHA (or equivalent revision)
+   - Changed paths/components + a short summary of the implementation
+   - Implementer + implementation date
+   - Exact test/build/lint commands and their actual pass/fail results. Mark tests not run
+     separately from tests passed. Under Prime Directive 1 the results come from output Will
+     pasted (or from an agent-built slice's own run, PIOS/pios-algo only). Never from Claude's
+     own guess.
+   - Evidence links: PRs, commits, CI runs, test reports
+   - Known deviations, unfinished requirements, follow-ups, dependencies
+   - Notion sync date
+4. **Never mark an ADR Verified.** That status is kept for a later evidence review against the
+   acceptance criteria, by Will or an explicitly authorized reviewer.
+5. **Never infer implementation.** An accepted ADR, a design, generated code, a successful build
+   on its own, or a stale status note does not show that anything was implemented.
+6. **No secrets in Notion.** Describe credentials as present / absent / rotated, never their values.
+7. **No change, no write.** Report "No implementation change for <ADR-ID>" and leave its status
+   alone.
+8. **Stay in scope.** Keep earlier updates. Don't touch project lifecycle/status (Step 4A-props
+   owns that), the ADR decision status, or unrelated pages.
+
+**Receipt** (in the final sync report): each ADR page updated → implementation status, commit,
+tests + results, evidence links, remaining gaps.
 
 ---
 

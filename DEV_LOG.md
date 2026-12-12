@@ -1,5 +1,16 @@
 # claude-skills Dev Log
 
+## 2026-12-08 — session-context-sync: ADR implementation sync (Step 4A-2)
+- **Why (Will, 12-08):** after code work, the canonical Notion ADR pages should carry a dated, evidence-backed
+  implementation record, kept separate from the ADR's decision status.
+- **Skill:** new **Step 4A-2** after 4A-new: find the exact ADR ID through 🗂️ Terra ADRs (stop if ambiguous), add a
+  dated update without overwriting earlier ones (status, repo/branch/SHA, paths, implementer, exact test commands +
+  real results, evidence, gaps). It never marks an ADR Verified, never infers implementation, and never puts
+  secrets in Notion. Also added to the Target Overview, Step 2, the Step 3 preview, and the `adr` skip key.
+- **Adapted from Will's text:** test results come from output Will pasted, or from a PIOS/pios-algo agent-built
+  slice (Prime Directive 1). The rule "don't change project status" is scoped to this step only, because Step
+  4A-props still sets project Status.
+
 ## 2026-12-04 — Machine handoff note: sync writes it, load hub reads it (HUB.md v2.7, HUB_STATE rev 103)
 - **Why (Will, 12-04):** "handoff note should always be a thing in sync skill and load hub command should leverage
   it." Will was moving to the other laptop. That day's handoff had been written into Cross-Project Notes around line 510
