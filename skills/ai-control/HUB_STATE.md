@@ -1,23 +1,22 @@
 # Engineering Hub State
-<!-- Freshness: 2026-12-05 (rev 104) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
+<!-- Freshness: 2026-12-14 (rev 106) | v1.3 | Snapshots only — overwritten in place. History lives in DEV_LOGs. -->
 <!-- Last Audit: 2026-11-25 | 2026-11-25 pass: 3 items (claude-skills section said hub v2.4, fixed to v2.6; home repo SETUP.md had 7 uncommitted clone lines; terra-hq-site last commit message is just "+"). Paths, remotes (all 0/0) and read window clean. Prior pass 2026-10-22 below. | Monthly Hub Audit (HUB.md) fires from Startup Sequence step 7 when this is >30 days old. Update this line after each audit. 5 findings this pass, 1 resolved same day: terra-api-fe's Bitbucket mirror was 8 commits behind — Will ran `git push bitbucket` directly, re-verified 0/0 divergence, RESOLVED. Still open: the odd 4th "all" remote pushing to both GitHub+Bitbucket, separate from the plain origin/bitbucket pair, is still there and is likely why origin-only pushes keep drifting — worth remembering to push `all` (or both remotes) going forward, not a one-time fix; terra-api-fe's stale "Everything above is UNCOMMITTED" claim (tree is clean at 4874f91); ~~Agent Operating Constraints (NEVER execute build/test/run) sits past HUB.md's own 80-line read cap~~ — RESOLVED same day: the section was pure restatement of Prime Directives 1–2 (already inside the cap), deduplicated to a pointer + the genuinely new content (multi-remote push discipline, backup policy, write-verification rules), HUB.md v2.1→v2.2; terra-api's HUB_STATE text doesn't cite a comparable SHA to its current a4590a5, can't fully verify drift there. -->
 <!-- Last Notion Task Pull: 2026-12-08 | 2026-12-08: 7 rows created 12-05 → 12-06 not yet in ALL_TASKS.md. | 2026-12-04: 81 rows created 11-26 → 12-04 not yet in ALL_TASKS.md (plus the 23 from 11-25). | 2026-11-25: 23 rows created 11-21 → 11-23 not yet in ALL_TASKS.md. | Startup Sequence step 2b checks the live Tasks DB for rows created after this date, every load. Update this line every time step 2b runs, regardless of whether anything new was found. 2026-11-19: 49 rows created 11-01 → 11-20 reconciled into ACTION_PLAN/ALL_TASKS.md. -->
 <!-- New project? Copy the template from HUB_GUIDE.md → HUB_STATE Section Template. -->
 
 ## Handoff (latest sync)                          <!-- overwritten every sync (session-context-sync Step 4C-2); load hub reads this first (HUB.md step 2a) -->
-- **From:** 2026-12-05 · DESKTOP-KKJ5QGB · projects: REP, LAV, LAV-UI, terra-initiative-home, claude-skills
-- **Repos:** REP `cc853b2`→dev log · LAV `15b84e0`→dev log · LAV-UI `b00b690`→dev log · home `7283a97`→workspace + GPT
-  visual prompt · claude-skills: this rev. All committed and pushed in this sync (check the sync's final report).
-- **New repos:** none. On IVAN-IAN: `git pull` in REP, LAV, LAV-UI and home. REP/LAV: `uv pip install -e ".[dev]"`
-  (picks up opentelemetry-api<1.46). LAV-UI now needs Node >=22.12 (engine-strict): `npm install; npm test`.
-- **Do first:** the ADR brainstorm already ran (ChatGPT assessment, Notion 2026-12-05/06): read REP's and LAV's Notion pages.
-  Before running the LAV-UI visual prompt (`ACTION_PLAN/GPT_LAV_UI_VISUAL_BRAINSTORM_PROMPT_2026-12-04.md`), renumber it:
-  lav-ui-adr-002/003/004 now exist as Proposed drafts (provider adapter, graph layout, visual semantics).
-- **On Will:** confirm LAV-UI `npm test` (33) on DESKTOP-KKJ5QGB; real-browser WebGPU check; upgrade Git Credential
-  Manager on DESKTOP-KKJ5QGB (Bitbucket warning); Rust + VS Build Tools.
-- **Not carried:** `terra-initiative-home/Assets/lav/` (renders, PROMPTS.md, backlog) is gitignored. It stays on
-  DESKTOP-KKJ5QGB, and the 6 images for the visual prompt are only there. Watermarked refs (visual-references 09/10/11/13)
-  must never go public.
+- **From:** 2026-12-06 · IVAN-IAN · projects: LAV, LAV-UI (WS0 read-only baseline, visual rebase), terra-initiative-home
+- **Repos:** LAV `bf22e90` pushed (untracked `fixtures/demo/shop-api/.gradle/`, keep on purpose) · LAV-UI `7bd1c2b` pushed, clean ·
+  home `9d859b9` + UNCOMMITTED: 3 modified (`Assets/lav/PROMPTS.md`, `Assets/lav/LAV-UI_BACKLOG.md`, `ACTION_PLAN/GPT_LAV_UI_VISUAL_BRAINSTORM_PROMPT_2026-12-04.md`),
+  3 new renders (`Assets/lav/r6-s1-service-DONE.jpg`, `r6-s2-cluster-DONE.jpg`, `r6-s3-nebula-flyin-DONE.gif`), 1 deleted (`u1-v3-universe-near-edge.png`, moved to gitignored Archive/) ·
+  claude-skills `4e75018` + this HUB_STATE rev, uncommitted.
+- **New repos:** none. If LAV/LAV-UI aren't on the other machine: from `terra-initiative-home`
+  `git clone https://bitbucket.org/terra-inc-dev/lav.git LAV; git clone https://bitbucket.org/terra-inc-dev/lav-ui.git LAV-UI`
+- **Do first:** Will commits the home repo (`git add ACTION_PLAN/GPT_LAV_UI_VISUAL_BRAINSTORM_PROMPT_2026-12-04.md Assets/lav; git commit -m "LAV assets: glass-sphere base, Round 6 renders and rules"; git push`) and claude-skills.
+- **On Will:** glass-sphere actor-tint decision (Tasks DB `42e89370d49781d983d4e5d80cf7dfad`); LAV implementation from the Readiness Plan;
+  two Knowledge Intake rows Pending for the nightly loop (`42e89370d49781aba7ebf15e54e15d71`, `42e89370d49781689e6bd275a26db180`);
+  carried from 12-05: confirm LAV-UI `npm test` (33) on DESKTOP-KKJ5QGB, real-browser WebGPU check, upgrade GCM on DESKTOP-KKJ5QGB, Rust + VS Build Tools.
+- **Not carried:** `Assets/lav/Archive/` (rejected drafts, gitignored, IVAN-IAN only). The home repo is PRIVATE; claude-skills is public, so keep secrets out of HUB_STATE.
 
 ## Terra API                                        <!-- prefix: TAPI -->
 - **Machine Reference (added 2026-08-08, port corrected same day):** `terra-api-server`
@@ -498,25 +497,23 @@
 - **Status:** Back end built and tested: Python 3.13 + FastAPI + SQLite on 127.0.0.1:8095, 18 tests, passing on both
   machines. Clean-room rebuild of rea as bricks (rep-adr-001); polyglot direction Python core + Rust parsers (rep-adr-002, Rust not built).
 - **Active Task:** None.
-- **Next Step:** Architecture closeout done (Notion 2026-12-06). Next: Will supplies + verifies `config/deny.yml` paths, picks the
-  first target; fix the `rea-fork` import/adapter identity collision before enabling imports.
+- **Next Step:** Will reviews the 2026-12-05 reconciliation receipt (Knowledge Intake `42d89370d49781549294d827863bc4f2`, In review): 6 contradictions, 7 unnumbered ADR candidates. Also the follow-up receipt (intake `42d89370d49781a1b307db2ad757cd7a`, In review): REP is independent of rea (owner, 12-05), rea is archived, adapter retired from target; rep-adr-004 is now Superseded by rep-adr-001's 12-05 amendment (Will approved; intake `42d89370d49781358861d7badb3004e1`). Still open: the "clean-room" provenance wording. Then approved ADRs become rep-adr-006+.
 - **Blockers:** Rust not installed; no sandbox, so dynamic modes stay off. Employer paths for `config/deny.yml` owed by Will.
-- **Context:** `opentelemetry-api<1.46` pin is temporary (FastAPI 0.165 passes get_logger args by position); remove it
-  when FastAPI is fixed. Old `reverse-engineer-anything/` folder is to be deleted by hand. rep-adr-003 is Proposed.
+- **Context:** 2026-12-05: ADRs 001–005 got dated amendments (statuses kept, 003 Proposed, 005 Open). Project page now holds the doc hierarchy, target architecture and 13 ranked open questions. Repo docs are out of date (LAS/REA names, `rea` commands, `decisions/`); Tasks DB row has the fix. `opentelemetry-api<1.46` pin is temporary (remove when FastAPI is fixed). Old `reverse-engineer-anything/` folder is to be deleted by hand.
 
 ## LAV + LAV-UI                                     <!-- no prefix yet — Live Architecture Viewer (was LAS) -->
-- **Reference Links:** `terra-initiative-home\LAV` (Bitbucket `terra-inc-dev/lav`, `15b84e0` + dev log) and
-  `terra-initiative-home\LAV-UI` (Bitbucket `terra-inc-dev/lav-ui`, `b00b690` + dev log). Notion project
-  `41d89370d497811c9e8dcdea36db02b3`; ADRs lav-adr-001..003 (003 = open-decision register), lav-ui-adr-001. DEV_LOG.md Phases 1–2 in each repo.
-- **Status:** LAV back end: Python + FastAPI, port 8096, 12 tests (both machines). LAV-UI: React 19 + TS + Vite, port 8097, hybrid
-  renderer, 33 tests on IVAN-IAN (not yet confirmed on DESKTOP-KKJ5QGB); Node >=22.12 enforced. Visual direction drafted (Proposed):
-  molecule-in-bubble per service → cluster molecule → internet nebula, level of detail by distance.
-- **Active Task:** None.
-- **Next Step:** Review the Proposed ADRs on Notion (lav-adr-005, lav-ui-adr-002..004); then run the LAV-UI visual follow-up
-  prompt, renumbered after lav-ui-adr-004, and fold its result into lav-ui-adr-004 (visual semantics) where they overlap.
-- **Blockers:** Rust not installed (scanner). Go/no-go validation still open. Real-browser WebGPU check owed.
-- **Context:** Visual assets live in `Assets/lav/` (gitignored, DESKTOP-KKJ5QGB only). LAV still serves its old `lav/static`
-  viewer until the API-only cutover (lav-adr-002). `opentelemetry-api<1.46` pin is temporary.
+- **Reference Links:** `terra-initiative-home\LAV` (Bitbucket `terra-inc-dev/lav`, `bf22e90`) and
+  `terra-initiative-home\LAV-UI` (Bitbucket `terra-inc-dev/lav-ui`, `7bd1c2b`), both pushed. Notion project
+  `41d89370d497811c9e8dcdea36db02b3`; blueprint = "LAV Implementation Readiness Plan" `42e89370d49781a28774e1e7e84c7997`.
+  Visual base: `terra-initiative-home\Assets\lav\PROMPTS.md` (Base design + Round 6) and the `r6-*-DONE` renders.
+- **Status:** Planning closed 2026-12-06. Accepted: lav-adr-001/002/004, lav-ui-adr-001..004 (lav-adr-003 = open-decision register).
+  WS0 baseline done, its 8 decisions approved. Prototype: LAV Python + FastAPI :8096 (12 tests), LAV-UI React 19 + TS :8097 (33 tests).
+- **Active Task:** None for Claude. Will implements independently from the Readiness Plan; Claude codes only on explicit scope.
+- **Next Step:** Will's implementation (first validation target: Terra API source). Decide the glass-sphere actor tint (Tasks DB row).
+- **Blockers:** None for planning. Rust not installed (blocks the Rust scanner only). LAV-UI tests unconfirmed on DESKTOP-KKJ5QGB; real-browser WebGPU check owed.
+- **Context:** 2026-12-06 visual rebase: the glass sphere is the service, its wireframe cage is where connections dock; sticks
+  silver-white unless traffic (cyan/amber) or a violation (red) runs through them; LOD fly-in nebula → filaments → spheres.
+  Snapshot path traversal stays "suspected" until an authorized check. Keep LAV's untracked `fixtures/demo/shop-api/.gradle/`.
 
 ## DSA Practice                                     <!-- prefix: DSA -->
 - **Reference Links:** Method lives in the hub, not a project doc: HUB_GUIDE → DSA Methodology
