@@ -1,6 +1,6 @@
 ---
 name: "session-context-sync"
-description: "Unified session-end sync: each repo's DEV_LOG.md plus its Drive dev-log mirror, Notion, Obsidian, HUB_STATE.md and its machine handoff note (every sync), Tasks DB, AI-Context drafts, Career/Experience log, interview cards, Drive project-status, and task reconciliation. Trigger on sync, wrap up, end of session, push/update Notion or Obsidian, sync state, or after meaningful project work."
+description: "Unified session-end sync: each repo's DEV_LOG.md plus its Drive dev-log mirror, Notion, Obsidian, HUB_STATE.md and its machine handoff note (every sync), Tasks DB, AI-Context drafts, Career/Experience log, interview cards, Gemini career-digest review, recruiter calls, Drive project-status, and task reconciliation. Trigger on sync, wrap up, end of session, push/update Notion or Obsidian, sync state, or after meaningful project work."
 ---
 
 # Session Sync Skill
@@ -967,6 +967,34 @@ Purpose (Will, 2026-12-03): a readable, current status of each project in Drive,
 
 Never edit the résumé or Question Bank. Confirming a sync does not
 approve a career claim.
+
+## Step 4G-5 — Recruiter calls
+
+Run when the session holds a recruiter call: a transcript, notes or a debrief.
+
+1. One file per call in Drive `Career/Recruiter calls/` (folder ID
+   `1XRl83Pq6j7DinkGKgucctbPI7uHYz94r`), named
+   `YYYY-MM-DD-<recruiter first name>.md`. List the folder first. If the
+   call is already filed, add a new dated file with only what is new;
+   never edit the earlier one.
+2. Contents: recruiter and agency, role, location, stack, outcome,
+   follow-ups, questions asked by each side with answers, then the
+   transcript word for word. Mark missing stretches [GAP]; never fill
+   them in. Label anything unverified, such as auto-transcribed names.
+3. Pipeline: add or update one row in the "Pipeline status" table on
+   Notion "Income Growth — Execution Plan" (look up its ID): lead,
+   status, next step, link to the file. Never use the old Job Search
+   Tracker. Log the edit in the AI Change Log.
+4. Dated follow-ups go to the Tasks DB (Step 4D).
+5. Work history: compare what was said with the current résumé. If the
+   call used a quarantined résumé-service story (list in Step 4G-2),
+   flag it and add "correct the record" to the follow-ups. Never repeat
+   it as fact.
+6. Show the file and row in the Step 3 preview and write after Will
+   confirms. Report both in Step 5.
+
+Never contact a recruiter or send a résumé as part of a sync. Employer
+work stays at résumé level.
 
 ---
 
