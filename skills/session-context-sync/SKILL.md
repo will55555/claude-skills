@@ -943,6 +943,31 @@ Purpose (Will, 2026-12-03): a readable, current status of each project in Drive,
 - **Personal and Terra projects only;** never FM-work. Facts must match the DEV_LOG and HUB_STATE written in the same sync.
 - **Write:** same connector settings as Step 4G-2. If Drive is unreachable, say "project status not written" in Step 5; don't queue it.
 
+## Step 4G-4 — Gemini career digest review
+
+1. List Drive `Career/Interview Prep/_inbox/gemini/` (folder ID
+   `1-I26JTEb7lcjKFg6awkjQiRJ5SxsIfb_`). Accept .md or Google Doc.
+   Read only; never edit, move or recreate a digest.
+2. A digest is reviewed if `_inbox/sync/` holds
+   `digest-review-<digest date>.md`. If all are reviewed, skip this step.
+3. Check each item against its cited source: date, status, metric,
+   ownership. Missing evidence label → treat as [inferred].
+4. Mark each item: file / duplicate / hold for Will / reject.
+   Dedupe against Career/Experience, _inbox/sync, sessions/, the
+   Question Bank and the Tasks DB.
+5. Show the results in the Step 3 preview. After Will confirms:
+   - experience → new Step 4G entry, status: draft
+   - interview prompt → new Step 4G-2 card
+   - follow-up → Tasks DB (Step 4D); job-search items → Income Growth —
+     Execution Plan
+   For these items only, the digest's verified source replaces
+   "session evidence only".
+6. Write the review file: each item, its mark, reason and link.
+   Report it in Step 5.
+
+Never edit the résumé or Question Bank. Confirming a sync does not
+approve a career claim.
+
 ---
 
 ## Step 5 — Post-sync confirmation
